@@ -2,7 +2,7 @@ DGA扫描结论
 
 # 1、特征 textfeature ，选择方法 nb
 
-``python dga_detect3.py  -i ../data/www.txt  -o  ../data/textfeature-nb-result.cvs  -f textfeature  -m nb ``  
+`python dga_detect3.py  -i ../data/www.txt  -o  ../data/textfeature-nb-result.cvs  -f textfeature  -m nb ` 
 
 ## 结果统计 （DGA个数统计）
  cat textfeature-nb-result.cvs  | grep DGA | wc -l
@@ -12,24 +12,48 @@ DGA扫描结论
 # 2、特征 textfeature ，选择方法 kmeans
 
 `python dga_detect3.py  -i ../data/www.txt  -o  ../data/textfeature-kmeans-result.cvs  -f textfeature  -m kmeans`
+程序出错
 
 # 3、特征 textfeature ，选择方法 mlp 
 
-``python dga_detect3.py  -i ../data/www.txt  -o  ../data/textfeature-mlp-result.cvs  -f textfeature  -m mlp ``  
+`python dga_detect3.py  -i ../data/www.txt  -o  ../data/textfeature-mlp-result.cvs  -f textfeature  -m mlp `
+
+## 结果统计 （DGA个数统计）
+ cat textfeature-mlp-result.cvs  | grep DGA | wc -l
+***
+ 对22819233条域名进行扫描,得到DGA个数8218237
 
 
-textfeature&mlp.model
-textfeature&nb2.model
-textfeature&svm.model
-textfeature&xgboost.model
+# 4、特征 textfeature ，选择方法 svm
+
+`python dga_detect3.py  -i ../data/www.txt  -o  ../data/textfeature-svm-result.cvs  -f textfeature  -m svm ` 
 
 
-# 2、特征 234-gram，选择方法 mlp
+***
+raceback (most recent call last):
+  File "dga_detect3.py", line 241, in <module>
+    dga_test.predict(options.input, options.output)
+  File "dga_detect3.py", line 214, in predict
+    self.predict_Webnames(Webnames, filewriter)
+  File "dga_detect3.py", line 177, in predict_Webnames
+    y_pred_prob = self.model.predict_proba(x)
+  File "/home/test/ml_env/local/lib/python2.7/site-packages/sklearn/svm/base.py", line 590, in predict_proba
+    self._check_proba()
+  File "/home/test/ml_env/local/lib/python2.7/site-packages/sklearn/svm/base.py", line 557, in _check_proba
+    raise AttributeError("predict_proba is not available when "
+AttributeError: predict_proba is not available when  probability=False
+
+
+# 5、特征 textfeature ，选择方法 xgboost
+
+`python dga_detect3.py  -i ../data/www.txt  -o  ../data/textfeature-xgboost-result.cvs  -f textfeature  -m xgboost ` 
+
+# 6、特征 234-gram，选择方法 mlp
 
 ``python dga_detect3.py  -i ../data/www.txt  -o  ../data/234-gram-mlp-result.cvs  -f 234-gram  -m mlp `` 
 代码错误，暂无法测试
 
-# 3、特征 2-gram，选择方法 mlp
+# 7、特征 2-gram，选择方法 mlp
 
 ``python dga_detect3.py  -i ../data/www.txt  -o  ../data/2-gram-mlp-result.cvs  -f 2-gram  -m mlp `` 
 
@@ -52,7 +76,7 @@ textfeature&xgboost.model
 ValueError: shapes (101,169) and (1156,5) not aligned: 169 (dim 1) != 1156 (dim 0)`
 
 
-# 4、特征 2-gram，选择方法 nb
+# 8、特征 2-gram，选择方法 nb
 `python dga_detect3.py  -i ../data/www.txt  -o  ../data/2-gram-nb-result.cvs  -f 2-gram  -m nb`
 
 `Traceback (most recent call last):
@@ -69,7 +93,7 @@ ValueError: shapes (101,169) and (1156,5) not aligned: 169 (dim 1) != 1156 (dim 
 ValueError: operands could not be broadcast together with shapes (101,169) (1156                                                                                                                                                             ,)
 `
 
-# 5、特征 2-gram，选择方法 svm
+# 9、特征 2-gram，选择方法 svm
 `python dga_detect3.py  -i ../data/www.txt  -o  ../data/2-gram-svm-result.cvs  -f 2-gram  -m svm`
 
 `Traceback (most recent call last):
@@ -88,7 +112,7 @@ ValueError: operands could not be broadcast together with shapes (101,169) (1156
 ValueError: X.shape[1] = 169 should be equal to 1156, the number of features at training time
 `
 
-# 6、特征 2-gram，选择方法 xgboost
+# 10、特征 2-gram，选择方法 xgboost
 `python dga_detect3.py  -i ../data/www.txt  -o  ../data/2-gram-xgboost-result.cvs  -f 2-gram  -m xgboost`
 
 `Traceback (most recent call last):
@@ -106,7 +130,7 @@ ValueError: X.shape[1] = 169 should be equal to 1156, the number of features at 
     data.feature_names))
 ValueError: feature_names mismatch`
 
-# 7、特征 charseq，选择方法 rnn
+# 11、特征 charseq，选择方法 rnn
 `python dga_detect3.py  -i ../data/www.txt  -o  ../data/charseq-xgboost-rnn.cvs  -f charseq  -m rnn`
 模型固化出错
 
