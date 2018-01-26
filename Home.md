@@ -46,16 +46,22 @@ AttributeError: predict_proba is not available when  probability=False
 
 # 5、特征 textfeature ，选择方法 xgboost
 
-`python dga_detect3.py  -i ../data/www.txt  -o  ../data/textfeature-xgboost-result.cvs  -f textfeature  -m xgboost ` 
+`python dga_detect3.py  -i ../data/www.txt  -o  ../data/textfeature-xgboost-result.cvs  -f textfeature  -m xgboost `
+ 
+## 结果统计 （DGA个数统计）
+ cat textfeature-xgboost-result.cvs  | wc -l
+ cat textfeature-xgboost-result.cvs  | grep DGA | wc -l
+***
+ 对22819233条域名进行扫描,得到DGA个数7940449
 
 # 6、特征 234-gram，选择方法 mlp
 
-``python dga_detect3.py  -i ../data/www.txt  -o  ../data/234-gram-mlp-result.cvs  -f 234-gram  -m mlp `` 
+`python dga_detect3.py  -i ../data/www.txt  -o  ../data/234-gram-mlp-result.cvs  -f 234-gram  -m mlp `
 代码错误，暂无法测试
 
 # 7、特征 2-gram，选择方法 mlp
 
-``python dga_detect3.py  -i ../data/www.txt  -o  ../data/2-gram-mlp-result.cvs  -f 2-gram  -m mlp `` 
+`python dga_detect3.py  -i ../data/www.txt  -o  ../data/2-gram-mlp-result.cvs  -f 2-gram  -m mlp `
 
 
 `Traceback (most recent call last):
