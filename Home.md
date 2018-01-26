@@ -13,7 +13,11 @@ DGA扫描结论
 
 `python dga_detect3.py  -i ../data/www.txt  -o  ../data/textfeature-kmeans-result.cvs  -f textfeature  -m kmeans`
 
-textfeature&kmeans.model
+# 3、特征 textfeature ，选择方法 mlp 
+
+``python dga_detect3.py  -i ../data/www.txt  -o  ../data/textfeature-mlp-result.cvs  -f textfeature  -m mlp ``  
+
+
 textfeature&mlp.model
 textfeature&nb2.model
 textfeature&svm.model
