@@ -50,6 +50,7 @@ AttributeError: predict_proba is not available when  probability=False
  
 ## 结果统计 （DGA个数统计）
  cat textfeature-xgboost-result.cvs  | wc -l
+
  cat textfeature-xgboost-result.cvs  | grep DGA | wc -l
 ***
  对22819233条域名进行扫描,得到DGA个数7940449
